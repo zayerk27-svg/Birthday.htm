@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nandani!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #ede6de;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+        /* Mobile Frame Layout */
+        .phone-container {
+            width: 100%;
+            max-width: 410px;
+            height: 92vh;
+            max-height: 760px;
+            background: #fff9f3;
+            border-radius: 25px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+            overflow-y: auto;
+            position: relative;
+            padding: 35px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            border: 3px solid #dfd2c4;
+        }
+        
+        /* Persistent Corner Decorations across all views */
+        .top-heart {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 42px;
+            color: #d9534f;
+            opacity: 0.85;
+        }
+        .bottom-left-hearts {
+            position: absolute;
+            bottom: 25px;
+            left: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 15px;
+            color: #d9534f;
+        }
+        .bottom-right-cats {
+            position: absolute;
+            bottom: 20px;
+            right: 15px;
+            font-size: 32px;
+        }
+
+        /* Slide Transition Handling */
+        .slide {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-grow: 1;
+            padding-bottom: 50px;
+        }
+        .slide.active {
+            display: flex;
+        }
+
+        /* Text Styles */
+        h1 { font-size: 28px; color: #000; margin-bottom: 8px; font-weight: bold; }
+        h2 { font-size: 24px; color: #000; margin-bottom: 15px; font-weight: bold; }
+        h3 { font-size: 18px; color: #000; font-weight: bold; margin-bottom: 5px; }
+        p { font-size: 16px; color: #222; line-height: 1.5; margin-bottom: 12px; }
+        
+        /* Wanted Badge Component */
+        .wanted-badge {
+            border: 4px dashed #d9534f;
+            color: #d9534f;
+            padding: 4px 20px;
+            font-size: 26px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            transform: rotate(-4deg);
+            display: inline-block;
+        }
+
+        /* Styled Lists */
+        ul {
+            text-align: left;
+            width: 100%;
+            padding-left: 5px;
+            list-style-type: none;
+        }
+        li {
+            font-size: 15px;
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 20px;
+            color: #111;
+            line-height: 1.4;
+        }
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #000;
+            font-size: 20px;
+            top: -2px;
+        }
+
+        /* Buttons Structure */
+        .btn {
+            background-color: #5d5d5d;
+            color: white;
+            border: none;
+            padding: 12px 36px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+        }
+        .btn:hover { background-color: #3a3a3a; transform: scale(1.03); }
+        .btn-large { padding: 15px 45px; font-size: 22px; }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        /* Custom Stats Progress Bars */
+        .progress-container {
+            width: 100%;
+            background-color: #e2dcd5;
+            border-radius: 10px;
+            margin: 4px 0 12px 0;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 12px;
+            background-color: #000;
+            width: 100%;
+        }
+
+        /* Interactive Envelope & Graphic Items */
+        .envelope-container {
+            position: relative;
+            width: 160px;
+            height: 120px;
+            margin: 20px 0;
+        }
+        .envelope-icon {
+            font-size: 100px;
+            line-height: 1;
+        }
+        
+        .gift-box, .cake-box {
+            font-size: 85px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gift-box:hover, .cake-box:hover { transform: scale(1.08); }
+        
+        .candle-wrapper {
+            position: relative;
+            margin: 35px 0;
+        }
+        .flame {
+            font-size: 22px;
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .flame.blown { opacity: 0; transform: translateX(-50%) scale(0); }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <!-- Decoration Overlays -->
+        <div class="top-heart">❤️</div>
+        <div class="bottom-left-hearts">
+            <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+        </div>
+        <div class="bottom-right-cats">🐱🐱</div>
+
+        <!-- SLIDE 1: Welcome Surprise -->
+        <div class="slide active" id="slide1">
+            <h1>Hyee Beautiful Sis</h1>
+            <p style="font-weight: bold; font-size: 13px; letter-spacing: 0.5px; color:#555; margin-bottom: 25px;">BHAI KE TARAF SE EK CHOTA SA SURPRISE</p>
+            <button class="btn btn-large" onclick="nextSlide(2)">Click kro ❤️</button>
+            <p style="font-size: 13px; color: #666; margin-top: 25px;">Surprise chahiye to click kro<br>upar dekho upar hai click ka option</p>
+            <div style="font-size: 45px; margin-top: 15px;">👦🍁</div>
+        </div>
+
+        <!-- SLIDE 2: Wanted Card -->
+        <div class="slide" id="slide2">
+            <div class="wanted-badge">WANTED</div>
+            <ul>
+                <li><strong>NAME</strong> - NANDANI RAJ</li>
+                <li><strong>CRIME</strong> - BIRTHDAY PR NA BULANA</li>
+                <li><strong>PUNISHMENT</strong> - PARTY DENI PADEGI</li>
+            </ul>
+            <p style="margin-top: 25px; font-weight: bold; font-size: 17px;">case file continue kre ??</p>
+            <button class="btn" onclick="nextSlide(3)">Next</button>
+        </div>
+
+        <!-- SLIDE 3: Description of sister -->
+        <div class="slide" id="slide3">
+            <h2>Kon hai ye Nandani?? 🤷‍♂️</h2>
+            <ul>
+                <li>Meri pyaari behan jo Sagi behan to nahi hai, phir bhi mujhe apna bhai maanti hai.</li>
+                <li>Ek natkhat ladki jo hamesha masti karti rehti hai Pr Dil ki bahut achhi aur caring hai.</li>
+                <li>Bahut pareshan karti hai, lekin utna hi khayal bhi rakhti hai.</li>
+                <li>Hamara rishta khoon ka nahi, par dil se bhai-behan wala hai.</li>
+            </ul>
+            <button class="btn" onclick="nextSlide(4)">Next</button>
+        </div>
+
+        <!-- SLIDE 4: Closed Gift Box -->
+        <div class="slide" id="slide4">
+            <h2>Tumhara Gift</h2>
+            <div class="gift-box" onclick="nextSlide(5)">🎁</div>
+            <button class="btn" onclick="nextSlide(5)">Open</button>
+        </div>
+
+        <!-- SLIDE 5: Box Logic Message -->
+        <div class="slide" id="slide5">
+            <p style="font-size: 21px; font-weight: bold; font-style: italic; margin-top: 20px; line-height: 1.4;">
+                "Gift to baad me milega...<br>pahle cake to khila😂"
+            </p>
+            <div class="gift-box" style="font-size: 95px; cursor: default; margin: 25px 0;">📦</div>
+            <button class="btn" onclick="nextSlide(6)">Next</button>
+        </div>
+
+        <!-- SLIDE 6: Closed Envelope (Tumhara Gift Letter) -->
+        <div class="slide" id="slide6">
+            <h2>Tumhara Gift 🎉</h2>
+            <div style="font-size: 30px; margin-bottom: 10px;">🎉🎁</div>
+            <div class="envelope-container">
+                <div class="envelope-icon">✉️</div>
+            </div>
+            <button class="btn" onclick="nextSlide(7)">Open</button>
+        </div>
+
+        <!-- SLIDE 7: Open Envelope Message Popup -->
+        <div class="slide" id="slide7">
+            <div class="envelope-container" style="height: auto; width: 90%;">
+                <div style="background: white; border: 2px solid #000; border-radius: 8px; padding: 25px 15px; font-size: 18px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.15);">
+                    "Your gift is here... <br>and so is one wish <br>I'll make come true."
+                </div>
+            </div>
+            <button class="btn" onclick="nextSlide(8)">Next</button>
+        </div>
+
+        <!-- SLIDE 8: Cake Blowing Interaction -->
+        <div class="slide" id="slide8">
+            <h2 id="cakeHeading">Aaj ka cake meri tarah se 😢</h2>
+            <div class="candle-wrapper">
+                <span class="flame" id="cakeFlame">🔥</span>
+                <div class="cake-box" style="font-size: 90px; margin: 0;">🎂</div>
+            </div>
+            <button class="btn" id="blowBtn" onclick="blowCandle()">Blow</button>
+        </div>
+
+        <!-- SLIDE 9: Timeline & Stats -->
+        <div class="slide" id="slide9">
+            <h3 style="text-align: left; width: 100%; margin-bottom: 5px;">Timeline</h3>
+            <ul style="margin-bottom: 15px;">
+                <li style="margin-bottom: 4px;">2021 - First Meet 🤝</li>
+                <li style="margin-bottom: 4px;">2025 - Best Memories 📸</li>
+                <li style="margin-bottom: 4px;">2024 - Biggest Bakchodi 😂</li>
+                <li style="margin-bottom: 4px;">2025 - More Adventures 🚀</li>
+                <li style="margin-bottom: 4px;">2026 - Happy Birthday 🎂</li>
+            </ul>
+
+            <h3 style="text-align: left; width: 100%; margin-bottom: 4px;">Funny statistics</h3>
+            <div style="text-align: left; width: 100%; font-size: 14px; margin-bottom: 15px; line-height: 1.5;">
+                😂 Total Bakchodi : Infinite<br>
+                🍔 Khaya hua khana : Unlimited<br>
+                📞 Calls : 50+<br>
+                ❤️ Friendship Level : 1000000/10
+            </div>
+
+            <h3 style="text-align: left; width: 100%; margin-bottom: 4px;">Friendship status</h3>
+            <div style="text-align: left; width: 100%; font-size: 14px;">
+                Friendship : 100%
+                <div class="progress-container"><div class="progress-bar"></div></div>
+                Trust : 100%<br>
+                Bakchodi : ∞<br>
+                Loyalty : 100%<br>
+                Udhar Wapas Karna : 2%
+            </div>
+            <button class="btn" onclick="nextSlide(10)">Next</button>
+        </div>
+
+        <!-- SLIDE 10: Emotional Letter Page -->
+        <div class="slide" id="slide10" style="overflow-y: auto; text-align: left; padding: 0 5px;">
+            <p style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 5px;">Dear Nandani, ❤️</p>
+            <p style="text-align: center; font-weight: bold; color: #d9534f; margin-bottom: 15px;">Happy Birthday! 🎂✨</p>
+            
+            <p style="font-size: 13.5px; text-align: justify; margin-bottom: 10px;">Pata hai, khoon ka rishta na hote hue bhi tum hamesha meri apni behan jaisi rahi ho. Shayad isi liye tumhari jagah meri zindagi me bahut special hai.</p>
+            <p style="font-size: 13.5px; text-align: justify; margin-bottom: 10px;">Tum bahut natkhat ho, hamesha masti karti ho aur kabhi-kabhi mujhe bahut pareshan bhi karti ho. 😂 Lekin tumhara dil itna saaf aur accha hai ki tum par kabhi gussa zyada der tak reh hi nahi sakta. Tum har waqt apno ka khayal rakhti ho, aur ye baat tumhe aur bhi khaas banati hai.</p>
+            <p style="font-size: 13.5px; text-align: justify; margin-bottom: 10px;">Meri bas yahi dua hai ki tum hamesha khush raho, muskurati raho, jo sapne tum dekho woh sab poore hon, aur zindagi tumhe har woh khushi de jiski tum haqdaar ho.</p>
+            <p style="font-size: 13.5px; text-align: justify; margin-bottom: 10px;">Thank you meri zindagi me ek itni pyari behan bankar aane ke liye. Chahe hum sagi behan-bhai nahi hain, lekin mere liye tum hamesha meri behan hi rahogi.</p>
+            
+            <p style="text-align: center; font-size: 14.5px; font-weight: bold; margin-top: 10px;">Once again, Happy Birthday! 🎉❤️</p>
+            <p style="text-align: center; font-size: 13px; font-style: italic; margin-top: 5px;">Hamesha khush rehna... aur haan, itni bhi shararat mat karna ki mujhe roz daantna pade. 😉</p>
+            <p style="text-align: right; font-weight: bold; margin-top: 12px; font-size: 14px; color: #333;">Your Brother Reyaz ❤️</p>
+            
+            <center><button class="btn" onclick="nextSlide(11)">Next</button></center>
+        </div>
+
+        <!-- SLIDE 11: Future Wishes -->
+        <div class="slide" id="slide11">
+            <h2>Future Wishes 🌟</h2>
+            <ul style="margin: 15px 0;">
+                <li>"I hope..."</li>
+                <li>✨ Tu hamesha hasta rahe.</li>
+                <li>💰 Success mile.</li>
+                <li>❤️ Family khush rahe.</li>
+                <li>🤝 Hamari dosti kabhi na badle.</li>
+            </ul>
+            <p style="font-size: 15px; font-style: italic; font-weight: 500; color: #444; line-height: 1.5; padding: 0 10px;">
+                May your future be bright, your dreams come true, your smile never fade, and your life be filled with happiness, success, love, good health, and endless beautiful memories. 💖
+            </p>
+            <button class="btn" onclick="nextSlide(12)">Next</button>
+        </div>
+
+        <!-- SLIDE 12: Ab Party ki bari (Fun Game) -->
+        <div class="slide" id="slide12">
+            <h2 style="font-size: 32px; font-weight: bold; margin-bottom: 5px;">Ab Party ki bari 🥳🎉</h2>
+            <div style="font-size: 50px; margin-bottom: 15px;">🥳🎉</div>
+            
+            <div class="btn-group">
+                <button class="btn" onclick="nextSlide(13)">Button 1</button>
+                <button class="btn" onclick="nextSlide(13)">Button 2</button>
+            </div>
+            
+            <p style="font-size: 16px; font-weight: 600; padding: 0 10px; margin-top: 15px;">
+                Chalo ek button pr click kro wo decide krega tum party dogi ya nhi 😜
+            </p>
+        </div>
+
+        <!-- SLIDE 13: Ab party dena padega Confirmation -->
+        <div class="slide" id="slide13">
+            <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 10px;">Ab party dena padega 👏🥳</h2>
+            <div style="font-size: 50px; margin-bottom: 25px;">🎉🍿</div>
+            <p style="font-size: 17px; font-weight: bold; font-style: italic; margin-bottom: 25px;">
+                Tb kitne baje party de rhi ho bta do 😎
+            </p>
+            <button class="btn" onclick="nextSlide(14)">Next</button>
+        </div>
+
+        <!-- SLIDE 14: Final Touching Message -->
+        <div class="slide" id="slide14">
+            <p style="font-size: 16px; font-weight: bold; line-height: 1.6; margin-bottom: 20px; padding: 0 10px;">
+                Bas ek baat yaad rakhna...<br>
+                Zindagi me kitne bhi naye log aa jayein,<br>
+                apni dosti hamesha special rahni chahiye...
+            </p>
+            
+            <p style="font-size: 16px; font-weight: bold; color: #d9534f; margin-bottom: 5px;">Happy Birthday ❤️</p>
+            <p style="font-size: 15px; font-weight: 600; margin-bottom: 5px;">Thank you for being my Sister.</p>
+            <p style="font-size: 15px; font-weight: 600; margin-bottom: 5px;">See you soon...</p>
+            <p style="font-size: 15px; font-weight: 600; margin-bottom: 25px;">Cake mat bhoolna. 😂🎂</p>
+            
+            <p style="font-size: 16px; font-weight: bold; color: #111; border-top: 1px dashed #ccc; padding-top: 15px;">
+                🎈 "Ab phone uthao aur party fix karo! 😂"
+            </p>
+            
+            <button class="btn" style="margin-top: 25px;" onclick="restartSurprise()">Restart Surprise 🔄</button>
+        </div>
+
+    </div>
+
+    <script>
+        function nextSlide(slideNumber) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            document.getElementById('slide' + slideNumber).classList.add('active');
+        }
+
+        function blowCandle() {
+            document.getElementById('cakeFlame').classList.add('blown');
+            document.getElementById('cakeHeading').innerText = "Yayyy! Cake Cut Ho Gaya! 🥳🎉";
+            
+            const btn = document.getElementById('blowBtn');
+            btn.innerText = "Next";
+            btn.setAttribute('onclick', 'nextSlide(9)');
+        }
+
+        function restartSurprise() {
+            // Reset Cake state back
+            document.getElementById('cakeFlame').classList.remove('blown');
+            document.getElementById('cakeHeading').innerText = "Aaj ka cake meri tarah se 😢";
+            const blowBtn = document.getElementById('blowBtn');
+            blowBtn.innerText = "Blow";
+            blowBtn.setAttribute('onclick', 'blowCandle()');
+            
+            nextSlide(1);
+        }
+    </script>
+</body>
+</html>
